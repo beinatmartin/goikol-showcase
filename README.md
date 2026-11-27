@@ -1,67 +1,54 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Karmen — Intelligence under your control" src="assets/header-light.svg" width="100%">
+  <img alt="GOIKOL — Engineering beyond the application" src="assets/header-light.svg" width="100%">
 </picture>
 
-# Intelligence under your control.
+# Engineering beyond the application.
 
-Karmen is an independently developed personal AI system built around a locally operated core. It explores how a language model can assist a person without becoming the authority over their data or actions.
+GOIKOL is a web application for a sports prediction competition in an educational community. It combines reactive interfaces, explicit business rules and a controlled software delivery pipeline.
 
-The project separates inference, authorization and execution, with an emphasis on ownership, modularity and predictable behavior when things go wrong.
+> Public engineering case study. The original implementation and operational configuration remain private.
 
-> This repository is a public engineering case study. The original implementation remains private.
+## 01 — Product
 
-## 01 — Architecture
+Participants submit predictions and consult rankings. Administrators manage competition rounds and results. The design emphasizes explicit confirmation, server-controlled deadlines and consistent scoring.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
-  <img alt="Conceptual architecture: clients connect to a core that coordinates inference, authorized tools, memory and history" src="assets/architecture-light.svg" width="100%">
-</picture>
+## 02 — Architecture
 
-**The model proposes. The Core decides.**
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg"><img alt="Conceptual local container architecture" src="assets/architecture-light.svg" width="100%"></picture>
 
-The core coordinates requests, validates model output and applies execution policies. Inference is replaceable; memory and action history remain separate from the model runtime.
+The local container environment separates the web server, application runtime and database. Laravel and Livewire provide server-side application logic and reactive interfaces. This diagram describes the local environment, not the production network topology.
 
-## 02 — Engineering decisions
+## 03 — Controlled delivery
 
-| Principle | Implementation approach |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.svg"><img alt="Source revision, validation, build, inspection and private registry" src="assets/delivery-light.svg" width="100%"></picture>
+
+The CI workflow defines automated validation, builds from the validated revision, artifact inspection and explicitly gated publication to a private container registry. Immutable digests and revision metadata support traceability. Workflow implementation is distinct from successful execution in a target environment.
+
+## 04 — Engineering challenges
+
+- [From source code to traceable artifacts](case-studies/artifact-integrity.md)
+- [Testing without compromising real data](case-studies/test-isolation.md)
+- [Business rules as system guarantees](case-studies/business-rules.md)
+
+## 05 — Development status
+
+| Area | Evidence and scope |
 | --- | --- |
-| Local intelligence | Replaceable inference provider with local model support |
-| Human authority | Tool validation and confirmation according to policy |
-| Data ownership | Consent-based personal memory with editing and deletion |
-| Reliability | Explicit execution states and conservative recovery |
+| Application | Student and administrative routes, role checks and documented competition workflows |
+| Local infrastructure | Container configuration with separate services and networks |
+| Automated validation | CI workflow and documented isolated MySQL test environment |
+| Artifact distribution | Gated publication and digest verification defined in CI |
+| Deployment and recovery | Further verification required before claiming end-to-end operational readiness |
 
-## 03 — Engineering challenge
+This case study reflects a reviewed remote development snapshot. It does not claim production readiness, completed institutional authentication, or independently verified end-to-end deployment and recovery.
 
-### When a timeout is not a failure
+## 06 — Technology
 
-A missing response does not necessarily mean an action failed. Retrying an action that may already have taken effect can duplicate its consequences.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/execution-dark.svg">
-  <img alt="Timeout before admission: not sent. Timeout after admission: potentially unknown outcome." src="assets/execution-light.svg" width="100%">
-</picture>
-
-Karmen distinguishes an action prevented before dispatch from one whose outcome may be unknown. Recovery preserves that uncertainty instead of automatically repeating a potentially completed operation.
-
-[Execution integrity](case-studies/execution-integrity.md) · [Local intelligence](case-studies/local-intelligence.md)
-
-## 04 — Development status
-
-| Stage | Scope |
-| --- | --- |
-| **v0.3.0 — Stable foundation** | Local inference, consent-based memory, supervised tools and action history |
-| **v0.4 — In development** | Device identity and ephemeral conversation continuity across desktop and mobile |
-| **Future work** | Cross-device routing, recovery and physical integration |
-
-Software contract tests and real-model evaluations are treated separately. Conversational quality in Spanish and Basque remains an open evaluation goal. The complete physical deployment has not yet been validated.
-
-## 05 — Technology
-
-Python · Pydantic · FastAPI · SQLite · WebSocket · llama.cpp · GGUF · Qt · JavaScript · PWA
+PHP · Laravel · Livewire · Flux UI · MySQL · Tailwind CSS · Vite · Pest · Docker · Nginx · GitHub Actions · GHCR
 
 ---
 
-Designed and developed by [Beñat Martín Ulanga](https://github.com/beinatmartin).
+Developed by [Beñat Martín Ulanga](https://github.com/beinatmartin).
 
 *Independent by Design.*
