@@ -11,3 +11,5 @@ Explicit states and authorization boundaries make the competition easier to reas
 
 ## Evidence boundary
 The reviewed routes establish role separation, and project documentation describes the workflows and associated tests. A full service-level audit and fresh concurrency test execution remain outside this review.
+
+[Back to GOIKOL](../README.md)

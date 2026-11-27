@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="GOIKOL — Engineering beyond the application" src="assets/header-light.svg" width="100%">
+  <img alt="" src="assets/header-light.svg" width="100%">
 </picture>
 
-# Engineering beyond the application.
+# GOIKOL
 
 GOIKOL is a web application for a sports prediction competition in an educational community. It combines reactive interfaces, explicit business rules and a controlled software delivery pipeline.
 
@@ -15,15 +15,23 @@ Participants submit predictions and consult rankings. Administrators manage comp
 
 ## 02 — Architecture
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg"><img alt="Conceptual local container architecture" src="assets/architecture-light.svg" width="100%"></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <img alt="Local Docker environment. Nginx and the Laravel app share the web network. The app and MySQL share a separate data network." src="assets/architecture-light.svg" width="100%">
+</picture>
 
-The local container environment separates the web server, application runtime and database. Laravel and Livewire provide server-side application logic and reactive interfaces. This diagram describes the local environment, not the production network topology.
+The local Docker environment separates Nginx, the Laravel application runtime and MySQL. Nginx and the app share a web network. The app reaches MySQL over a separate data network. Laravel handles server-side rules and Livewire powers the reactive interface. The diagram covers the reviewed local development configuration.
 
 ## 03 — Controlled delivery
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.svg"><img alt="Source revision, validation, build, inspection and private registry" src="assets/delivery-light.svg" width="100%"></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.svg">
+  <img alt="CI validates the source revision, builds and inspects container images, then checks their digests in the registry." src="assets/delivery-light.svg" width="100%">
+</picture>
 
-The CI workflow defines automated validation, builds from the validated revision, artifact inspection and explicitly gated publication to a private container registry. Immutable digests and revision metadata support traceability. Workflow implementation is distinct from successful execution in a target environment.
+CI validates a source revision, builds container images from that revision and inspects them. When the publication conditions are met, CI publishes to a private registry and verifies the resulting digests.
+
+GitHub Actions recorded two successful runs on 27 November 2026. One ran the MySQL-backed Pest suite. The other also built and inspected both images, published them and checked their registry digests. The reviewed publication gate still refers to the previous repository identity. Validation under the current identity, deployment to a target host and recovery remain unverified in this showcase.
 
 ## 04 — Engineering challenges
 
@@ -37,11 +45,11 @@ The CI workflow defines automated validation, builds from the validated revision
 | --- | --- |
 | Application | Student and administrative routes, role checks and documented competition workflows |
 | Local infrastructure | Container configuration with separate services and networks |
-| Automated validation | CI workflow and documented isolated MySQL test environment |
-| Artifact distribution | Gated publication and digest verification defined in CI |
+| Automated validation | Historical CI success with the Pest suite on isolated MySQL |
+| Artifact distribution | Historical success for gated publication and digest verification. Revalidation under the current repository identity is pending |
 | Deployment and recovery | Further verification required before claiming end-to-end operational readiness |
 
-This case study reflects a reviewed remote development snapshot. It does not claim production readiness, completed institutional authentication, or independently verified end-to-end deployment and recovery.
+This case study covers a reviewed development snapshot and historical CI runs. Institutional authentication and production readiness are outside the verified scope.
 
 ## 06 — Technology
 

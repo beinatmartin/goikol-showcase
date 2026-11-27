@@ -10,4 +10,6 @@ The documented test environment uses a dedicated MySQL instance, synthetic recor
 Testing against MySQL preserves database-specific behavior while isolation reduces the risk of accidental writes to unrelated environments.
 
 ## Evidence boundary
-The test environment and workflow are documented in the reviewed repository. This showcase does not claim a fresh successful test run or a coverage percentage.
+Historical CI records from 27 November 2026 show the MySQL-backed Pest suite and cleanup steps succeeding in both runs. This review inspected those records. A fresh run under the current repository identity remains unverified.
+
+[Back to GOIKOL](../README.md)
