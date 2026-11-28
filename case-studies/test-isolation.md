@@ -1,15 +1,15 @@
-# Testing without compromising real data
+# Testing the competition on MySQL
 
-## Problem
-Integration tests need realistic database behavior without risking operational records.
+A test that submits predictions or awards points needs permission to write. Giving the test runner that permission makes the choice of database part of the test design.
 
-## Approach
-The documented test environment uses a dedicated MySQL instance, synthetic records, temporary storage and separate migration and test privileges. The test procedure checks database identity before writes. CI defines the preparation, execution and cleanup of the isolated environment.
+## Before a write
 
-## Engineering value
-Testing against MySQL preserves database-specific behavior while isolation reduces the risk of accidental writes to unrelated environments.
+The reviewed test setup uses a dedicated MySQL instance, synthetic records and temporary storage. It checks the target database identity before migration. The migration account prepares the schema. The test account has the narrower privileges needed to read and change test records. Isolation tests check that the test account cannot read development tables or write to unrelated schemas.
 
-## Evidence boundary
-Historical CI records from 27 November 2026 show the MySQL-backed Pest suite and cleanup steps succeeding in both runs. This review inspected those records. A fresh run under the current repository identity remains unverified.
+## What the suite exercises
+
+The Pest suite covers deadlines and confirmation as well as delayed results, repeat calculations and selected concurrent writes. These checks exercise the database behaviour used by the application. In the historical CI jobs, the MySQL test step and its cleanup both completed successfully. The validation log for the distribution run recorded 236 passing tests.
+
+This is evidence for the reviewed snapshot. A fresh run under the current repository identity and acceptance on the target host are still pending.
 
 [Back to GOIKOL](../README.md)

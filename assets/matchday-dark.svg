@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 182" font-family="Arial, sans-serif">
+  <title>Scoring an illustrative round</title>
+  <rect width="436" height="182" fill="#172638"/>
+  <path d="M0 0H436V45H0Z" fill="#E5B765"/>
+  <g fill="#172638" font-family="monospace" font-size="23" text-anchor="middle" font-weight="bold">
+    <text x="213" y="30">A</text><text x="298" y="30">B</text><text x="384" y="30">C</text>
+  </g>
+  <text x="16" y="30" fill="#172638" font-size="22">Fixture</text>
+  <path d="M14 108H422" stroke="#E5B765" stroke-width="2"/>
+  <g fill="#EDF3F7" font-family="Georgia, serif" font-size="27">
+    <text x="16" y="84">Saturday</text><text x="16" y="152">Later</text>
+  </g>
+  <g fill="#EDF3F7" font-family="monospace" font-size="22" text-anchor="middle">
+    <text x="213" y="84">Score</text><text x="298" y="84">Score</text><text x="384" y="84">Wait</text>
+    <text x="213" y="152">Skip</text><text x="298" y="152">Skip</text><text x="384" y="152">Score</text>
+  </g>
+</svg>

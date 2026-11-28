@@ -1,18 +1,17 @@
-# From source code to traceable artifacts
+# From a validated revision to a registry digest
 
-## Problem
-A container tag alone does not establish which validated source revision produced an image.
+A maintainer inspecting a published image needs to answer two questions. Which source revision went into the build? Which image content did the registry receive?
 
-## Approach
-The reviewed CI workflow ties validation to a specific commit, builds from that revision, records OCI revision metadata and checks the resulting images. Publication is explicitly gated and targets a private registry. Registry digests and image configuration identities are checked after publication.
+## Follow one build
 
-## Engineering value
-Traceability, reproducible source selection and controlled release authorization reduce ambiguity between tested code and distributed artifacts. A digest identifies content; it does not by itself establish publisher trust.
+1. CI validates a specific commit, including the MySQL-backed suite. The build uses that validated revision.
+2. CI builds the application and web server images, inspects their contents and checks their source and revision metadata.
+3. Publication requires an authorised revision and a successful validation job. After publishing, CI resolves the registry digest for each image and compares the image configuration referenced by the registry with the local build.
 
-## Historical CI evidence
-On 27 November 2026, GitHub Actions recorded one successful validation run and one successful validation and distribution run. The latter recorded successful steps for the MySQL-backed Pest suite, building and inspecting both images from the validated revision, publishing them to the private registry and checking their digests.
+## Where the evidence ends
 
-## Evidence boundary
-The reviewed publication gate still names the previous repository identity. Repeating the workflow under the current identity requires separate verification. Deployment acceptance, signed deployment manifests and recovery on a target host are outside the scope of these CI runs.
+GitHub Actions recorded two successful validation runs on 27 November 2026. The distribution run also completed the image build, inspection, publication and digest checks. The reviewed gate still names the previous repository identity. Revalidation after the migration remains pending.
+
+A digest identifies content. Establishing publisher trust needs separate evidence. The recorded jobs provide no target-host acceptance, uptime measurement or verified recovery on that host.
 
 [Back to GOIKOL](../README.md)

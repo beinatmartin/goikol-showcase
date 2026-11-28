@@ -1,23 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" font-family="Arial, Helvetica, sans-serif">
-  <title>GOIKOL</title>
-  <defs>
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M30 0H0V30" fill="none" stroke="#344B60" opacity=".4"/>
-    </pattern>
-  </defs>
-  <rect width="1000" height="320" rx="18" fill="#0B1420"/>
-  <rect x="650" y="10" width="340" height="300" fill="url(#grid)"/>
-  <g transform="translate(820 146)">
-    <circle r="108" fill="#0B1420" stroke="#344B60" stroke-dasharray="3 7"/>
-    <circle r="86" fill="none" stroke="#344B60"/>
-    <path d="M0 -70 L61 -35 V35 L0 70 L-61 35 V-35 Z" fill="#152536" stroke="#E6AB43" stroke-width="2"/>
-    <path d="M29 -34 H-28 V34 H29 V0 H3" fill="none" stroke="#E6AB43" stroke-width="8" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 100" font-family="Arial, sans-serif">
+  <title>GOIKOL matchday pennant</title>
+  <rect width="720" height="100" fill="#172638"/>
+  <path d="M0 0H359L306 100H0Z" fill="#E5B765"/>
+  <g fill="none" stroke="#172638" stroke-width="3">
+    <path d="M16 14H280V86H16Z M148 14V86 M16 29H46V71H16 M280 29H250V71H280"/>
+    <circle cx="148" cy="50" r="25"/>
   </g>
-  <text x="48" y="49" font-size="15" font-weight="700" fill="#9CB3C6">FULL-STACK &amp; INFRASTRUCTURE</text>
-  <text x="43" y="155" font-size="84" font-weight="700" fill="#EDF3F7">GOIKOL</text>
-  <text x="48" y="196" font-size="28" fill="#E6AB43">Engineering beyond the application.</text>
-  <text x="48" y="232" font-size="15" fill="#9CB3C6">SPORTS PREDICTION COMPETITION</text>
-  <path d="M48 267H952" stroke="#344B60" stroke-width="2"/>
-  <text x="48" y="294" font-size="14" fill="#9CB3C6">ENGINEERING CASE STUDY / 002</text>
-  <text x="952" y="294" text-anchor="end" font-size="14" font-weight="700" fill="#9CB3C6">BMU</text>
+  <g fill="#E5B765"><path d="M381 0H393L340 100H328Z"/><path d="M684 16H630V84H684V55H661" fill="none" stroke="#E5B765" stroke-width="7"/></g>
 </svg>

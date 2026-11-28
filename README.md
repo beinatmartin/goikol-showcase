@@ -1,62 +1,64 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="" src="assets/header-light.svg" width="100%">
-</picture>
-
 # GOIKOL
 
-GOIKOL is a web application for a sports prediction competition in an educational community. It combines reactive interfaces, explicit business rules and a controlled software delivery pipeline.
+**Fair competition. Reliable software.**
 
-> Public engineering case study. The original implementation and operational configuration remain private.
-
-## 01 — Product
-
-Participants submit predictions and consult rankings. Administrators manage competition rounds and results. The design emphasizes explicit confirmation, server-controlled deadlines and consistent scoring.
-
-## 02 — Architecture
+GOIKOL is a sports prediction app for an educational community. Participants submit their picks and follow the standings. The interesting part comes when the fixture list stops going to plan.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
-  <img alt="Local Docker environment. Nginx and the Laravel app share the web network. The app and MySQL share a separate data network." src="assets/architecture-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="720" alt="">
 </picture>
 
-The local Docker environment separates Nginx, the Laravel application runtime and MySQL. Nginx and the app share a web network. The app reaches MySQL over a separate data network. Laravel handles server-side rules and Livewire powers the reactive interface. The diagram covers the reviewed local development configuration.
+## 01 — Why GOIKOL exists
 
-## 03 — Controlled delivery
+A participant should be able to answer two questions at a glance. Are my predictions in? Which results have counted? For the organiser, those answers depend on three separate records: the picks a participant confirmed, the results that have come in, and the matches that have been scored.
+
+## 02 — A postponed match
+
+Imagine three matches in a round. Everyone confirms their picks before the deadline. Two matches finish on Saturday. The third is postponed.
+
+The organiser saves the two results, then runs scoring. The third match stays pending. When its result arrives, the organiser saves it and runs scoring again. The original picks still apply. The first two matches keep their points.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/matchday-dark.svg">
+  <img src="assets/matchday-light.svg" width="580" alt="Illustrative round. First calculation: score A and B, wait for C. Later calculation: skip A and B, score C.">
+</picture>
+
+In the reviewed test, the later calculation processed the outstanding result. Repeating it immediately afterwards processed nothing. [Read the scoring case study](case-studies/business-rules.md).
+
+## 03 — Engineering the rules
+
+- **Before submission.** A participant reviews the full set of predictions and explicitly confirms it. The server checks the deadline at submission, even if the review screen was opened earlier.
+- **After confirmation.** The submitted picks are read-only. A second submission cannot replace the first through the reviewed workflow.
+- **After the deadline.** An administrator records results and requests scoring. A match becomes eligible when it has a saved result and is still unscored. A missing result stays pending, including when other matches in the same round have counted.
+
+Laravel enforces the rules on the server. Livewire supplies the participant and administrator interfaces.
+
+## 04 — Testing safely
+
+The tests need a real database engine to exercise transactions and competing writes. CI starts a dedicated MySQL test environment with synthetic records. The setup checks the database identity before migration and uses separate privileges for migrations and tests. Cleanup runs after the suite. [Read the test isolation case study](case-studies/test-isolation.md).
+
+## 05 — From source to artifact
+
+Two records help trace a release. The source revision identifies the code that passed validation. The registry digest identifies the image content that was published. The workflow builds from the validated revision, checks the revision metadata in the images and checks their digests after gated publication.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.svg">
-  <img alt="CI validates the source revision, builds and inspects container images, then checks their digests in the registry." src="assets/delivery-light.svg" width="100%">
+  <img src="assets/delivery-light.svg" width="580" alt="The build starts at the validated revision. After publication, the registry digest locates the image whose configuration is checked against the local build.">
 </picture>
 
-CI validates a source revision, builds container images from that revision and inspects them. When the publication conditions are met, CI publishes to a private registry and verifies the resulting digests.
+On 27 November 2026, two historical CI runs passed validation. One also built, inspected and published the images to a private registry. [Read the artifact integrity case study](case-studies/artifact-integrity.md).
 
-GitHub Actions recorded two successful runs on 27 November 2026. One ran the MySQL-backed Pest suite. The other also built and inspected both images, published them and checked their registry digests. The reviewed publication gate still refers to the previous repository identity. Validation under the current identity, deployment to a target host and recovery remain unverified in this showcase.
+## 06 — What works, what remains
 
-## 04 — Engineering challenges
+**Reviewed development snapshot.** The application implements participant submissions, administrative results and scoring, and standings. The MySQL suite covers the delayed-result scenario and specific competing writes. The local container setup separates Nginx, the Laravel runtime and MySQL.
 
-- [From source code to traceable artifacts](case-studies/artifact-integrity.md)
-- [Testing without compromising real data](case-studies/test-isolation.md)
-- [Business rules as system guarantees](case-studies/business-rules.md)
+**Still to verify.** The reviewed publication gate refers to the former repository identity. A run under the current identity is pending. The historical registry checks stop at artifact distribution. Deployment, availability and recovery on the target host remain unverified, as does completion of institutional authentication.
 
-## 05 — Development status
+## 07 — Closing
 
-| Area | Evidence and scope |
-| --- | --- |
-| Application | Student and administrative routes, role checks and documented competition workflows |
-| Local infrastructure | Container configuration with separate services and networks |
-| Automated validation | Historical CI success with the Pest suite on isolated MySQL |
-| Artifact distribution | Historical success for gated publication and digest verification. Revalidation under the current repository identity is pending |
-| Deployment and recovery | Further verification required before claiming end-to-end operational readiness |
+If a match moves to Tuesday, a participant should be able to put their predictions away on Saturday and come back to a ranking they understand. Keeping that promise starts with remembering exactly what they submitted and exactly which results have counted.
 
-This case study covers a reviewed development snapshot and historical CI runs. Institutional authentication and production readiness are outside the verified scope.
+[Beñat Martín Ulanga](https://github.com/beinatmartin)
 
-## 06 — Technology
-
-PHP · Laravel · Livewire · Flux UI · MySQL · Tailwind CSS · Vite · Pest · Docker · Nginx · GitHub Actions · GHCR
-
----
-
-Developed by [Beñat Martín Ulanga](https://github.com/beinatmartin).
-
-*Independent by Design.*
+Independent by Design. Human by Purpose.
